@@ -4,42 +4,58 @@ Fill in the TODOs to complete the dataclasses benchmark.
 """
 
 from dataclasses import dataclass, field
-
+from typing import List
 
 @dataclass
 class Product:
-    # TODO: add fields -> name (str), price (float),
-    # quantity (int, default 0), tags (list[str], safe default)
-    pass
+    name: str
+    price: float
+    quantity: int
+    tags: List[str] = field(default_factory=list)
+    quantity = 0
 
     def total_value(self):
-        # TODO: return price * quantity
-        pass
+        return self.price * self.quantity
 
 
 @dataclass
 class Inventory:
-    # TODO: add field -> products (list[Product], safe default)
-    pass
+    products: List[Product] = field(default_factory=list)
 
     def add_product(self, product):
-        # TODO: append product to self.products
-        pass
+        self.products.append(product)
+        return
 
     def total_inventory_value(self):
-        # TODO: sum total_value() across all products
-        pass
+        sum = 0
+        for product in self.products:
+            sum += product.price
+        return sum
 
     def low_stock(self, threshold=5):
-        # TODO: return list of product names where quantity < threshold
-        pass
+        low_stock_list = []
+        for product in self.products:
+            if product.quantity < threshold:
+                low_stock_list.append(product.name)
+        return low_stock_list
 
 
 if __name__ == "__main__":
-    # TODO:
     # 1. Create an Inventory
+    test_inventory = Inventory()
     # 2. Add at least 3 Products (vary quantities, at least one < 5)
+    product_1, product_2, product_3 = Product(name="Beans", price=1.0, quantity=3), Product(name="Banana",price=10.0, quantity=8), Product(name="Rice", price=5.0, quantity=20)
+    test_inventory.add_product(product_1)
+    test_inventory.add_product(product_2)
+    test_inventory.add_product(product_3)
     # 3. Print total inventory value, formatted to 2 decimal places
+    total = 0.00
+    for product in test_inventory.products:
+        total += product.quantity * product.price
+    print(total)
     # 4. Print low-stock product names
+    for product in test_inventory.low_stock():
+        print(product)
     # 5. Print one Product directly to show the auto-generated __repr__
+    print(product_1)
     pass
